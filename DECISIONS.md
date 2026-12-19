@@ -51,6 +51,7 @@
 | P11 captures a calendar attendance date in a `DateTime` field named `DateUtc` without defining its time component or browser timezone | Treat the submitted value as a calendar date, normalize it to UTC midnight, compare against the current UTC calendar date, and display it without local-time conversion | Prevents date-only form input from drifting across time zones; no timestamp or browser-side timezone conversion is introduced |
 | P11 requires an attendance score but provides no rounding/display precision | Compute `(PresentCount / TotalSessions) * 100` on read and round the displayed percentage to two decimal places; do not persist it | Keeps the score derived from the attendance records and makes the percentage readable |
 | The P11 record form needs the selected student's EnrollmentId, while the P10 roster projection exposed only StudentId | Add EnrollmentId to the Doctor roster item and use it to identify the enrollment in attendance recording | A student may have separate enrollment records per course, so StudentId alone is not sufficient |
+| P12's `GetByCourseAsync` signature omits search parameters, but the final acceptance checklist requires search on `/Doctor/Grades` | Preserve the specified three-argument method and add a search-capable overload used by the controller | Satisfies both the service contract and the explicit end-to-end search requirement |
 
 ## 10.2 Open Questions
 
