@@ -106,6 +106,7 @@ public sealed class DoctorCourseService(
             .Paginate(page, pageSize)
             .Select(enrollment => new StudentListItemVm
             {
+                EnrollmentId = enrollment.EnrollmentId,
                 StudentId = enrollment.StudentId,
                 FullName = enrollment.Student.User.FullName
             })
