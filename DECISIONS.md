@@ -27,6 +27,11 @@
 | EF warns that required domain navigations can point to soft-deleted Student/Course rows hidden by global filters | Filter Enrollment, Attendance, and Grade reads when their related Student or Course is soft-deleted, retaining required FKs and consistent reads | Prevent navigation/query-filter inconsistencies while keeping rows and required relationships intact |
 | The required decimal grade score has no database precision specified | Store `Grade.Score` as `decimal(5,2)` | This allows values from 0.00 through 100.00 with two fractional digits; this precision choice is an assumption |
 | ASP.NET Core Identity's base model defaults to cascading deletes on its internal foreign keys | Override Identity and domain foreign keys to `DeleteBehavior.Restrict` | The prompt explicitly prohibits cascade delete for all relationships |
+| The request requires an HTTP 403 for role denial while the locked cookie configuration also sets `AccessDeniedPath` | Keep `/Account/AccessDenied` configured and make cookie authorization denials return status 403 without redirecting; the access-denied page itself also returns 403 | The explicit 403 behavior takes precedence over the cookie handler's default redirect behavior |
+| P03 requires a post-login dashboard before Admin/Doctor dashboards exist | Redirect successful sign-ins to the existing `Home/Index` dashboard until the role-specific pages are delivered | Keeps P03 end-to-end usable without implementing a later milestone early |
+| P03 requires registering `ICurrentUserService`, while P04 also defines its files | Create the service interface and implementation in P03 to satisfy Identity registration; add the common-type tests in P04 | The P03 service registration is an explicit prerequisite for the service |
+| The prompt allows InMemory for test integration even though the app uses SQL Server | Use a unique InMemory database per `WebApplicationFactory` instance; production remains on the configured SQL Server database | Isolates integration tests without modifying the production provider |
+| Deleted-user sign-in handling is required by P06, but `Program.cs` cannot be changed after M0 | Register a custom Identity `SignInManager` in P03 and have it reject deleted users | Makes the required P06 behavior available without modifying `Program.cs` after M0 |
 
 ## 10.2 Open Questions
 
