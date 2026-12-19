@@ -32,6 +32,7 @@
 | P03 requires registering `ICurrentUserService`, while P04 also defines its files | Create the service interface and implementation in P03 to satisfy Identity registration; add the common-type tests in P04 | The P03 service registration is an explicit prerequisite for the service |
 | The prompt allows InMemory for test integration even though the app uses SQL Server | Use a unique InMemory database per `WebApplicationFactory` instance; production remains on the configured SQL Server database | Isolates integration tests without modifying the production provider |
 | Deleted-user sign-in handling is required by P06, but `Program.cs` cannot be changed after M0 | Register a custom Identity `SignInManager` in P03 and have it reject deleted users | Makes the required P06 behavior available without modifying `Program.cs` after M0 |
+| P06 specifies non-generic `Result` for operations without a returned value, while P04 defines `Result<T>` | Provide a small non-generic `Result` base for no-value outcomes and `Result<T>` for typed service results | Preserves the P06 signatures while keeping the prompt's typed result contract for data-returning services |
 
 ## 10.2 Open Questions
 
