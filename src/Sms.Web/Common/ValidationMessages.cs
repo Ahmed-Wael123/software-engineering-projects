@@ -6,6 +6,7 @@ public static class ValidationMessages
     public const string InvalidFullName = "Please enter a valid full name.";
     public const string InvalidEmail = "Please enter a valid email address.";
     public const string InvalidPhone = "Please enter a valid phone number.";
+    public const string InvalidDepartment = "Please enter a valid department.";
     public const string DuplicateEmail = "An account with this email already exists.";
     public const string InvalidRequest = "The submitted request is invalid.";
     public const string DuplicateCode = "A course with this code already exists.";
