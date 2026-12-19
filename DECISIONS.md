@@ -33,6 +33,10 @@
 | The prompt allows InMemory for test integration even though the app uses SQL Server | Use a unique InMemory database per `WebApplicationFactory` instance; production remains on the configured SQL Server database | Isolates integration tests without modifying the production provider |
 | Deleted-user sign-in handling is required by P06, but `Program.cs` cannot be changed after M0 | Register a custom Identity `SignInManager` in P03 and have it reject deleted users | Makes the required P06 behavior available without modifying `Program.cs` after M0 |
 | P06 specifies non-generic `Result` for operations without a returned value, while P04 defines `Result<T>` | Provide a small non-generic `Result` base for no-value outcomes and `Result<T>` for typed service results | Preserves the P06 signatures while keeping the prompt's typed result contract for data-returning services |
+| `Program.cs` is frozen after M0, but P06–P12 add service implementations after M0 | Register matching `I<ServiceName>`/`ServiceName` pairs from the web assembly by convention during P05 | Allows later service/controller delivery without changing the locked `Program.cs` after M0 |
+| P05 says startup seeding runs if the database is empty, while partial failures should be recoverable | Run idempotent role, user, and data seeders on every startup, applying migrations only for relational providers | Re-running each seed step repairs partial setup and prevents duplicate seeded records |
+| P05 does not specify names for the seeded Doctor and Student | Use "Seed Doctor" and "Seed Student" as display names | The prompt specifies their credentials and profile data but not full names |
+| Seed Attendance needs a date but P05 does not prescribe one | Record it for the current UTC date at midnight, and treat any existing attendance for the seed enrollment as already seeded | Keeps the seed unique across restarts without accumulating a new attendance each day |
 
 ## 10.2 Open Questions
 
