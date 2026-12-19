@@ -54,6 +54,7 @@
 | P12's `GetByCourseAsync` signature omits search parameters, but the final acceptance checklist requires search on `/Doctor/Grades` | Preserve the specified three-argument method and add a search-capable overload used by the controller | Satisfies both the service contract and the explicit end-to-end search requirement |
 | The overview mentions `HANDOFF-TEAM.md`, while P12 and the execution checklist require `HANDOFF-NOTES.md` | Create `HANDOFF-NOTES.md` as explicitly required by P12 and the user's execution checklist | Resolves the prompt's conflicting handoff filenames in favor of its final milestone deliverable |
 | The required live smoke test creates Student, Doctor, Course, Enrollment, Attendance, and Grade records in `SmsDb`, but does not specify cleanup | Retain the uniquely named smoke records after verification | Preserves database evidence of the successful end-to-end flow and avoids deleting academic records protected by enrollment restrictions |
+| The requested per-prompt report includes FR-XX mapping, but `PROMPT.md` does not assign FR IDs to P01–P12 | Report the implemented feature area and mark the FR identifier as unspecified rather than infer an ID | Avoids inventing a traceability mapping not present in the authoritative prompt |
 
 ## 10.2 Open Questions
 
