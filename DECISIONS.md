@@ -39,6 +39,9 @@
 | Seed Attendance needs a date but P05 does not prescribe one | Record it for the current UTC date at midnight, and treat any existing attendance for the seed enrollment as already seeded | Keeps the seed unique across restarts without accumulating a new attendance each day |
 | Pagination has no invalid-page or maximum page-size behavior specified | Normalize pages below 1 to 1, clamp page size to 1–100, and cap pages past the end at the last page | Avoids exception pages and unbounded list queries while keeping the result metadata truthful |
 | EF Core InMemory does not support relational transactions, but Student creation/update/delete require transaction semantics | Use an explicit transaction for relational providers and execute the same service flow without a transaction for InMemory integration tests | Production SQL operations remain atomic; tests continue using the prompt-approved InMemory provider |
+| P08 does not define whether an active Course remains visible after its assigned Doctor is soft-deleted | Keep the active Course visible and searchable with the Doctor's retained name; soft deletion of each entity remains independent | The Course still has a valid restrictive FK, and hiding it would make an active Course inaccessible to Admins |
+| P08 requires blocking Course soft deletion when active Enrollments exist, while the locked Enrollment model has no soft-delete flag and its query filter hides rows for soft-deleted Students | Treat every persisted Enrollment as active for the Course restriction check, bypassing query filters for that check | P09 explicitly specifies that Enrollment has no `IsDeleted` and is removed by hard delete |
+| P08 does not state whether a Course code can be reused after soft deletion | Keep course codes unique across soft-deleted records, matching the locked unique database index and avoiding schema changes | Service uniqueness checks include soft-deleted Courses |
 
 ## 10.2 Open Questions
 
