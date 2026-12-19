@@ -274,6 +274,21 @@ public sealed class StudentService(
         return Result.Success();
     }
 
+    public async Task<Result<IReadOnlyList<StudentDropdownItemVm>>> GetAllForDropdownAsync()
+    {
+        var students = await dbContext.Students
+            .AsNoTracking()
+            .OrderBy(student => student.User.FullName)
+            .Select(student => new StudentDropdownItemVm
+            {
+                StudentId = student.StudentId,
+                FullName = student.User.FullName
+            })
+            .ToListAsync();
+
+        return Result<IReadOnlyList<StudentDropdownItemVm>>.Success(students);
+    }
+
     private static string? Validate(string fullName, string email, string phone)
     {
         if (string.IsNullOrWhiteSpace(fullName) || fullName.Length > 100)

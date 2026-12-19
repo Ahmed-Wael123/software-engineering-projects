@@ -14,4 +14,6 @@ public interface ICourseService
     Task<Result> UpdateAsync(int id, CourseEditVm model);
 
     Task<Result> SoftDeleteAsync(int id);
+
+    Task<Result<IReadOnlyList<CourseDropdownItemVm>>> GetAllForDropdownAsync();
 }

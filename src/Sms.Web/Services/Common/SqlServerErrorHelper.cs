@@ -17,4 +17,17 @@ public static class SqlServerErrorHelper
 
         return false;
     }
+
+    public static bool IsForeignKeyConstraintViolation(DbUpdateException exception)
+    {
+        for (Exception? current = exception; current is not null; current = current.InnerException)
+        {
+            if (current is SqlException { Number: 547 })
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
 }
