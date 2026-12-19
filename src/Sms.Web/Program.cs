@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Sms.Web.Data;
 using Sms.Web.Data.Seed;
 using Sms.Web.Models;
+using Sms.Web.Services;
 using Sms.Web.Services.Common;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -50,9 +51,11 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 
 builder.Services.AddHttpContextAccessor();
-builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
+builder.Services.AddSmsApplicationServices();
 builder.Services.AddScoped<SignInManager<ApplicationUser>, ApplicationSignInManager>();
-builder.Services.AddScoped<InitialIdentitySeeder>();
+builder.Services.AddScoped<RoleSeeder>();
+builder.Services.AddScoped<UserSeeder>();
+builder.Services.AddScoped<DataSeeder>();
 
 var app = builder.Build();
 
@@ -75,8 +78,16 @@ app.MapControllerRoute(
 
 await using (var scope = app.Services.CreateAsyncScope())
 {
-    var seeder = scope.ServiceProvider.GetRequiredService<InitialIdentitySeeder>();
-    await seeder.SeedAsync();
+    var services = scope.ServiceProvider;
+    var dbContext = services.GetRequiredService<AppDbContext>();
+    if (dbContext.Database.IsRelational())
+    {
+        await dbContext.Database.MigrateAsync();
+    }
+
+    await services.GetRequiredService<RoleSeeder>().SeedAsync();
+    await services.GetRequiredService<UserSeeder>().SeedAsync();
+    await services.GetRequiredService<DataSeeder>().SeedAsync();
 }
 
 app.Run();
