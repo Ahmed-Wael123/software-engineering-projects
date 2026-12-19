@@ -44,6 +44,9 @@
 | P08 does not state whether a Course code can be reused after soft deletion | Keep course codes unique across soft-deleted records, matching the locked unique database index and avoiding schema changes | Service uniqueness checks include soft-deleted Courses |
 | P09 requires Student and Course dropdowns but does not prescribe their data-access APIs | Add unpaged dropdown projections to the existing Student and Course services, limited to active records and matching the existing Doctor dropdown pattern | Prevents silently omitting options after the list pagination cap |
 | P09 specifies hard deletion of Enrollment with restrictive FKs, and enrollments may already have Attendance or Grade children | Reject removal with a friendly message when related academic records exist; allow hard deletion otherwise | Preserves academic history and surfaces the database's Restrict behavior before attempting the delete |
+| P10's assigned-course method omits search parameters, but the final acceptance checklist requires search on `/Doctor/DoctorCourses` | Preserve the specified two-argument method and add a search-capable overload used by the controller | Satisfies both the service contract and the explicit end-to-end search requirement |
+| P10 names `CourseListItemVm` in the service result but separately requires `AssignedCourseListItemVm` in Doctor viewmodels | Use `AssignedCourseListItemVm` as the Doctor service result to keep Doctor views independent of Admin viewmodels | Aligns with the explicit Doctor viewmodel list and avoids cross-feature coupling |
+| P10 requires a `CourseStudentsVm` viewmodel while the ownership-checked service returns only a paged student list | Wrap the returned page with its course ID in `CourseStudentsVm` for the Razor view | Keeps the service contract unchanged and supplies the view with its route context |
 
 ## 10.2 Open Questions
 

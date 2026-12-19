@@ -22,5 +22,6 @@ public static class ValidationMessages
     public const string InvalidScore = "Score must be between 0 and 100.";
     public const string FutureAttendanceDate = "Attendance date cannot be in the future.";
     public const string Unauthorized = "You do not have permission to perform this action.";
+    public const string UnauthorizedOwnership = "Unauthorized";
     public const string NotFound = "The requested resource was not found.";
 }
