@@ -37,6 +37,8 @@
 | P05 says startup seeding runs if the database is empty, while partial failures should be recoverable | Run idempotent role, user, and data seeders on every startup, applying migrations only for relational providers | Re-running each seed step repairs partial setup and prevents duplicate seeded records |
 | P05 does not specify names for the seeded Doctor and Student | Use "Seed Doctor" and "Seed Student" as display names | The prompt specifies their credentials and profile data but not full names |
 | Seed Attendance needs a date but P05 does not prescribe one | Record it for the current UTC date at midnight, and treat any existing attendance for the seed enrollment as already seeded | Keeps the seed unique across restarts without accumulating a new attendance each day |
+| Pagination has no invalid-page or maximum page-size behavior specified | Normalize pages below 1 to 1, clamp page size to 1–100, and cap pages past the end at the last page | Avoids exception pages and unbounded list queries while keeping the result metadata truthful |
+| EF Core InMemory does not support relational transactions, but Student creation/update/delete require transaction semantics | Use an explicit transaction for relational providers and execute the same service flow without a transaction for InMemory integration tests | Production SQL operations remain atomic; tests continue using the prompt-approved InMemory provider |
 
 ## 10.2 Open Questions
 
