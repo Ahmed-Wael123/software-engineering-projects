@@ -14,4 +14,6 @@ public interface IStudentService
     Task<Result> UpdateAsync(int id, StudentEditVm model);
 
     Task<Result> SoftDeleteAsync(int id);
+
+    Task<Result<IReadOnlyList<StudentDropdownItemVm>>> GetAllForDropdownAsync();
 }

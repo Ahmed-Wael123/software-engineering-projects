@@ -16,6 +16,7 @@ public static class ValidationMessages
     public const string InvalidRequest = "The submitted request is invalid.";
     public const string DuplicateCode = "A course with this code already exists.";
     public const string DuplicateEnrollment = "This student is already enrolled in this course.";
+    public const string EnrollmentHasAcademicRecords = "An enrollment with attendance or grades cannot be removed.";
     public const string DuplicateAttendance = "Attendance already recorded for this date.";
     public const string DuplicateGrade = "Grade already entered for this type.";
     public const string InvalidScore = "Score must be between 0 and 100.";

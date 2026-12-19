@@ -42,6 +42,8 @@
 | P08 does not define whether an active Course remains visible after its assigned Doctor is soft-deleted | Keep the active Course visible and searchable with the Doctor's retained name; soft deletion of each entity remains independent | The Course still has a valid restrictive FK, and hiding it would make an active Course inaccessible to Admins |
 | P08 requires blocking Course soft deletion when active Enrollments exist, while the locked Enrollment model has no soft-delete flag and its query filter hides rows for soft-deleted Students | Treat every persisted Enrollment as active for the Course restriction check, bypassing query filters for that check | P09 explicitly specifies that Enrollment has no `IsDeleted` and is removed by hard delete |
 | P08 does not state whether a Course code can be reused after soft deletion | Keep course codes unique across soft-deleted records, matching the locked unique database index and avoiding schema changes | Service uniqueness checks include soft-deleted Courses |
+| P09 requires Student and Course dropdowns but does not prescribe their data-access APIs | Add unpaged dropdown projections to the existing Student and Course services, limited to active records and matching the existing Doctor dropdown pattern | Prevents silently omitting options after the list pagination cap |
+| P09 specifies hard deletion of Enrollment with restrictive FKs, and enrollments may already have Attendance or Grade children | Reject removal with a friendly message when related academic records exist; allow hard deletion otherwise | Preserves academic history and surfaces the database's Restrict behavior before attempting the delete |
 
 ## 10.2 Open Questions
 

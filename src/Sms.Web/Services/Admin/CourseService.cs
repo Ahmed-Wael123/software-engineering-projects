@@ -211,6 +211,22 @@ public sealed class CourseService(AppDbContext dbContext) : ICourseService
         return Result.Success();
     }
 
+    public async Task<Result<IReadOnlyList<CourseDropdownItemVm>>> GetAllForDropdownAsync()
+    {
+        var courses = await dbContext.Courses
+            .AsNoTracking()
+            .OrderBy(course => course.Code)
+            .Select(course => new CourseDropdownItemVm
+            {
+                CourseId = course.CourseId,
+                Code = course.Code,
+                Title = course.Title
+            })
+            .ToListAsync();
+
+        return Result<IReadOnlyList<CourseDropdownItemVm>>.Success(courses);
+    }
+
     private async Task<bool> IsActiveDoctorAsync(int doctorId)
     {
         return await dbContext.Doctors
