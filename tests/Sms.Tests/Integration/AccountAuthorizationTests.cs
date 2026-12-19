@@ -34,12 +34,12 @@ public sealed class AccountAuthorizationTests
 
         Assert.Equal(HttpStatusCode.Redirect, login.StatusCode);
         Assert.Equal("/", new Uri(new Uri("http://localhost"), login.Headers.Location!).AbsolutePath);
-        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/AdminOnly/Index")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/Admin/Students")).StatusCode);
 
         var logout = await PostFormAsync(client, "/Account/Logout", new Dictionary<string, string>());
         Assert.Equal(HttpStatusCode.Redirect, logout.StatusCode);
 
-        var protectedPage = await client.GetAsync("/AdminOnly/Index");
+        var protectedPage = await client.GetAsync("/Admin/Students");
         Assert.Equal(HttpStatusCode.Redirect, protectedPage.StatusCode);
         Assert.StartsWith("/Account/Login", protectedPage.Headers.Location?.AbsolutePath);
     }
@@ -64,7 +64,7 @@ public sealed class AccountAuthorizationTests
         });
         Assert.Equal(HttpStatusCode.Redirect, login.StatusCode);
 
-        var response = await client.GetAsync("/AdminOnly/Index");
+        var response = await client.GetAsync("/Admin/Students");
 
         Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
     }
