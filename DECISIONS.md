@@ -52,6 +52,8 @@
 | P11 requires an attendance score but provides no rounding/display precision | Compute `(PresentCount / TotalSessions) * 100` on read and round the displayed percentage to two decimal places; do not persist it | Keeps the score derived from the attendance records and makes the percentage readable |
 | The P11 record form needs the selected student's EnrollmentId, while the P10 roster projection exposed only StudentId | Add EnrollmentId to the Doctor roster item and use it to identify the enrollment in attendance recording | A student may have separate enrollment records per course, so StudentId alone is not sufficient |
 | P12's `GetByCourseAsync` signature omits search parameters, but the final acceptance checklist requires search on `/Doctor/Grades` | Preserve the specified three-argument method and add a search-capable overload used by the controller | Satisfies both the service contract and the explicit end-to-end search requirement |
+| The overview mentions `HANDOFF-TEAM.md`, while P12 and the execution checklist require `HANDOFF-NOTES.md` | Create `HANDOFF-NOTES.md` as explicitly required by P12 and the user's execution checklist | Resolves the prompt's conflicting handoff filenames in favor of its final milestone deliverable |
+| The required live smoke test creates Student, Doctor, Course, Enrollment, Attendance, and Grade records in `SmsDb`, but does not specify cleanup | Retain the uniquely named smoke records after verification | Preserves database evidence of the successful end-to-end flow and avoids deleting academic records protected by enrollment restrictions |
 
 ## 10.2 Open Questions
 
