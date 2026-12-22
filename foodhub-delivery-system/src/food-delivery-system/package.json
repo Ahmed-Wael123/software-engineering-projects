@@ -1,0 +1,13 @@
+{
+  "name": "food-delivery-system",
+  "version": "1.0.0",
+  "description": "Food Delivery System - Software Engineering course project (Customer, Restaurant Manager, Delivery Man)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "MIT"
+}
